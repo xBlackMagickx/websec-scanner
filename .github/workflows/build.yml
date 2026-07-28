@@ -7,11 +7,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y zlib1g-dev
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq zlib1g-dev libncurses5-dev || true
           pip install buildozer cython==0.29.36
-          echo "y" | buildozer android debug
+      - name: Build APK
+        run: echo "y" | buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
           name: WebSec-APK

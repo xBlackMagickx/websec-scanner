@@ -10,10 +10,12 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update -qq || true
-          sudo apt-get install -y -qq zlib1g-dev || true
+          sudo apt-get install -y -qq zlib1g-dev libtool libltdl-dev autoconf automake pkg-config libncurses5-dev || true
           pip install buildozer cython==0.29.36
       - name: Build APK
         run: |
+          # Clean cached build to force fresh compilation
+          rm -rf .buildozer
           echo "y" | buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:

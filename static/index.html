@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0e27">
+    <meta name="description" content="WebSec Scanner - Professional website security vulnerability scanner. Created by Rowan Eberhard.">
+    <meta name="author" content="Rowan Eberhard">
+    <title>WebSec Scanner — by Rowan Eberhard</title>
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="icon" href="/static/favicon.png">
+    <link rel="stylesheet" href="/static/style.css">
+    <script>navigator.serviceWorker&&navigator.serviceWorker.register("/static/sw.js")</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="10" fill="url(#shield-grad)"/>
+                        <path d="M20 8L10 13v7c0 6.5 4.3 12.6 10 14 5.7-1.4 10-7.5 10-14v-7l-10-5z" fill="white" fill-opacity="0.15" stroke="white" stroke-width="1.5"/>
+                        <path d="M17 21l2 2 4-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="shield-grad" x1="0" y1="0" x2="40" y2="40">
+                                <stop stop-color="#6366f1"/>
+                                <stop offset="1" stop-color="#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="logo-text">
+                        <h1>WebSec Scanner</h1>
+                        <span class="logo-subtitle">by Rowan Eberhard</span>
+                    </div>
+                </div>
+                <div class="header-status" id="headerStatus">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span id="statusText">Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Scan Input Section -->
+            <section class="scan-section" id="scanSection">
+                <div class="section-card input-card">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        Target Website
+                    </h2>
+                    <div class="input-group">
+                        <div class="url-input-wrapper">
+                            <input
+                                type="url"
+                                id="urlInput"
+                                class="url-input"
+                                placeholder="example.com"
+                                autocomplete="off"
+                                autocapitalize="off"
+                                spellcheck="false"
+                                enterkeyhint="go"
+                            />
+                            <button class="scan-button" id="scanButton" onclick="startScan()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>Scan Now</span>
+                            </button>
+                        </div>
+                        <p class="input-hint">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            Only scan websites you own or have permission to test
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Scanner Features -->
+                <div class="features-grid" id="featuresGrid">
+                    <div class="feature-card">
+                        <div class="feature-icon critical-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div class="feature-info">
+                            <span class="feature-label">SSL/TLS</span>
+                            <span class="feature-desc">Certificate validation</span>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon high-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </div>
+                        <div class="feature-info">
+                            <span class="feature-label">Security Headers</span>
+                            <span class="feature-desc">HSTS, CSP, XFO & more</span>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon med-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <div class="feature-info">
+                            <span class="feature-label">SQL Injection</span>
+                            <span class="feature-desc">Database attack testing</span>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon high-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </div>
+                        <div class="feature-info">
+                            <span class="feature-label">XSS Detection</span>
+                            <span class="feature-desc">Cross-site scripting</span>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon med-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <div class="feature-info">
+                            <span class="feature-label">CORS</span>
+                            <span class="feature-desc">Cross-origin config</span>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon low-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <div class="feature-info">
+                            <span class="feature-label">Cookie Audit</span>
+                            <span class="feature-desc">Security flags check</span>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon low-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </div>
+                        <div class="feature-info">
+                            <span class="feature-label">Info Disclosure</span>
+                            <span class="feature-desc">Data leakage checks</span>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon med-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        </div>
+                        <div class="feature-info">
+                            <span class="feature-label">Port Scanner</span>
+                            <span class="feature-desc">Attack surface check</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scan Progress Section (hidden by default) -->
+            <section class="scan-section hidden" id="progressSection">
+                <div class="section-card progress-card">
+                    <div class="progress-header">
+                        <h2 class="section-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                            Scanning
+                        </h2>
+                        <div class="scan-url-display" id="scanUrlDisplay"></div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-status">
+                            <span id="progressStatus">Initializing...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="scan-log" id="scanLog">
+                        <div class="log-entry info">
+                            <span class="log-time" id="logTime">--:--:--</span>
+                            <span class="log-msg">Initializing scanner engine...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section (hidden by default) -->
+            <section class="scan-section hidden" id="resultsSection">
+                <!-- Summary Banner -->
+                <div class="summary-banner" id="summaryBanner">
+                    <div class="summary-header">
+                        <h2 class="section-title">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            Scan Complete
+                        </h2>
+                        <button class="btn-export" id="exportBtn" onclick="copyResults()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Copy Report
+                        </button>
+                    </div>
+                    <div class="target-info" id="targetInfo"></div>
+                    <div class="summary-stats" id="summaryStats">
+                        <div class="stat-card crit">
+                            <div class="stat-value" id="statCritical">0</div>
+                            <div class="stat-label">Extremely High</div>
+                        </div>
+                        <div class="stat-card high">
+                            <div class="stat-value" id="statHigh">0</div>
+                            <div class="stat-label">High</div>
+                        </div>
+                        <div class="stat-card med">
+                            <div class="stat-value" id="statMedium">0</div>
+                            <div class="stat-label">Medium</div>
+                        </div>
+                        <div class="stat-card low">
+                            <div class="stat-value" id="statLow">0</div>
+                            <div class="stat-label">Low</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter tabs -->
+                <div class="filter-tabs" id="filterTabs">
+                    <button class="filter-tab active" data-filter="all" onclick="filterResults('all')">All <span class="filter-count" id="countAll">0</span></button>
+                    <button class="filter-tab crit" data-filter="crit" onclick="filterResults('crit')">Critical <span class="filter-count" id="countCrit">0</span></button>
+                    <button class="filter-tab high" data-filter="high" onclick="filterResults('high')">High <span class="filter-count" id="countHigh">0</span></button>
+                    <button class="filter-tab med" data-filter="med" onclick="filterResults('med')">Medium <span class="filter-count" id="countMed">0</span></button>
+                    <button class="filter-tab low" data-filter="low" onclick="filterResults('low')">Low <span class="filter-count" id="countLow">0</span></button>
+                </div>
+
+                <!-- Vulnerabilities List -->
+                <div class="vuln-list" id="vulnList"></div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="scan-section hidden" id="errorSection">
+                <div class="section-card error-card">
+                    <div class="error-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                    <h2>Scan Failed</h2>
+                    <p id="errorMessage">An error occurred while scanning the target.</p>
+                    <button class="btn-secondary" onclick="resetScan()">Try Again</button>
+                </div>
+            </section>
+
+            <!-- Toast notification -->
+            <div class="toast" id="toast">
+                <span id="toastMessage">Copied to clipboard!</span>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Created by <strong>Rowan Eberhard</strong></p>
+                <p class="footer-warning">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Only use on websites you own or have explicit permission to test
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Copy Report Modal -->
+    <div class="modal-overlay hidden" id="modalOverlay" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Security Report — Ready to Send</h3>
+                <button class="btn-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-instructions">
+                    Copy the report below and paste it into an email to the website administrator.
+                    The report includes all findings, severity ratings, impact analysis, and remediation steps.
+                </p>
+                <textarea class="report-textarea" id="reportText" readonly></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal()">Close</button>
+                <button class="btn-primary" onclick="copyReportToClipboard()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

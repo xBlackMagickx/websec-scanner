@@ -1,5 +1,4 @@
 [app]
-
 title = WebSec Scanner
 package.name = websecscanner
 package.domain = com.rowaneberhard
@@ -10,13 +9,12 @@ source.include_exts = py,png,jpg,svg,txt,json,css,js,html,md
 version = 1.0.0
 requirements = python3,beautifulsoup4
 
-# Use webview bootstrap so the APK shows a full-screen WebView
-# that loads the scanner's UI from localhost:8080
-bootstrap = webview
+# service_only means no UI window - just runs the server in background
+# User opens Chrome to http://localhost:8080
+bootstrap = service_only
 
-# Start the HTTP server as a background service
-services = websec:main_service.py
 service.main = main_service.py
+service.name = websec
 
 orientation = portrait
 
@@ -32,17 +30,13 @@ android.app_name = WebSec Scanner
 android.wakelock = True
 android.allow_backup = False
 
-# Foreground service notification
+# Show persistent notification with server address
 android.foreground = True
 android.foreground_service = websec
 android.notification_channel_name = WebSec Scanner
-android.notification_channel_description = Website security scanning service
-
-# WebView config
-android.webview = True
+android.notification_channel_description = Server running at http://localhost:8080
 
 [buildozer]
 log_level = 2
 warn_on_root = True
-
 android.archs = arm64-v8a

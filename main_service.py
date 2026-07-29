@@ -1,6 +1,6 @@
 """
 WebSec Scanner — Android Background Service
-Keeps the HTTP server running even when the app is in background.
+Created by Rowan Eberhard
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
